@@ -1,5 +1,6 @@
 # AGENTS.md
 
+- Leesli es una aplicación web de lectura y audiolibros: importa libros y permite leerlos o escucharlos desde el navegador.
 - `index.html` es toda la aplicación: HTML, CSS y JavaScript en varios bloques `<script>` ordenados. No hay `package.json`, dependencias locales ni configuración de build, lint o tests.
 - Los bloques `<script>` comparten nombres globales; no los reordenes ni los extraigas sin revisar dependencias y probar la app en navegador. La versión visible se define en `APP_V`.
 - GitHub Pages publica `main` desde la raíz en https://federicopantalone.github.io/Leesli/. `_headers` solo aplica a Cloudflare Pages; GitHub Pages lo ignora.
