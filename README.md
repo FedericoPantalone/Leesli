@@ -1,39 +1,25 @@
-# Leesli — Audiolibros
+# Leesli — Lee y escucha tus libros
 
-<p align="center"><img src="assets/logo-github.svg" alt="Logo de Leesli para GitHub" width="320"></p>
+<p align="center"><img src="assets/logo-github.svg" alt="Logo de Leesli" width="320"></p>
 
-Aplicación web estática para leer libros y escucharlos. La app conserva el HTML original y está publicada en GitHub Pages.
+<p align="center"><a href="https://federicopantalone.github.io/Leesli/"><strong>💬 Abrir Leesli</strong></a></p>
 
-## Acceso
+Leesli convierte tus libros en una experiencia de lectura y audiolibro desde el navegador.
 
-[**Abrir Leesli**](https://federicopantalone.github.io/Leesli/)
+## Cómo empezar
 
-## Ejecutar localmente
+1. Pulsa **💬 Abrir Leesli**.
+2. Añade un libro desde tu dispositivo.
+3. Ábrelo para leer, escuchar o descargar capítulos.
 
-Abre `index.html` en un navegador moderno. Para una prueba más parecida al sitio publicado, sirve esta carpeta con cualquier servidor estático local.
+Puedes importar archivos **PDF, EPUB, DOCX, TXT, Markdown, HTML y RTF**. La primera vez, conéctate a internet para cargar los recursos y voces que necesites.
 
-## Alternativa: publicar en Cloudflare Pages desde GitHub
+## Escuchar sin conexión
 
-1. Sube esta carpeta a un repositorio de GitHub. No hace falta compilar ni instalar dependencias.
-2. En Cloudflare, ve a **Workers & Pages → Create application → Pages → Connect to Git** y autoriza el repositorio.
-3. Configura el despliegue:
-   - **Production branch:** `main` (o la rama principal que uses).
-   - **Build command:** vacío / sin comando.
-   - **Build output directory:** `.`
-   - **Root directory:** `/` (déjalo vacío si la app está en la raíz del repositorio).
-4. Guarda la configuración. Cloudflare publicará el sitio y volverá a desplegarlo automáticamente con cada cambio enviado a la rama principal.
+Con conexión, abre el libro y entra en **Capítulos** para descargar las secciones que quieras escuchar después. Los audios descargados quedan guardados en este navegador; no se transfieren automáticamente a otros dispositivos.
 
-No se necesita Worker, API, `wrangler.toml`, `package.json` ni variables de entorno para servir la aplicación.
+## Tus libros y tus datos
 
-## Datos y servicios externos
-
-- La app se entrega desde Cloudflare Pages, pero los libros, el avance, los ajustes y los audios descargados se guardan en el almacenamiento local del navegador (IndexedDB); no se suben a Cloudflare ni se sincronizan entre dispositivos.
-- Para ciertas funciones, la app carga librerías, voces/modelos, fuentes o consultas de diccionario desde servicios externos. La primera descarga de una voz puede ser grande y requiere conexión a internet.
-- Los archivos de libros que cada persona abre son datos privados locales. No añadas libros personales al repositorio.
-- El almacenamiento del navegador depende del dominio. Si más adelante cambias del dominio `*.pages.dev` a un dominio propio, el navegador tratará ese dominio como un sitio distinto y no transferirá automáticamente los datos guardados.
-
-## Estructura
-
-- `index.html` — aplicación y lógica actual.
-- `assets/logo-github.svg` — SVG contenedor con el PNG original incrustado sin modificar (conserva exactamente sus píxeles y textura); se usa solo en GitHub, no en la aplicación.
-- `_headers` — cabeceras HTTP básicas para Cloudflare Pages.
+- Tus libros, el avance de lectura, los ajustes y los audios se guardan en el almacenamiento de este navegador. Leesli no sube tus libros a un servidor.
+- Si borras los datos del navegador, podrías perder tu biblioteca y tu avance. En **Ajustes → Copia de seguridad** puedes exportar e importar una copia de tu biblioteca, avance, señaladores y ajustes. La copia no incluye los audios descargados.
+- Algunas funciones, como descargar voces o consultar el diccionario, necesitan internet. Las voces pueden ocupar bastante espacio.
