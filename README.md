@@ -2,13 +2,17 @@
 
 <p align="center"><img src="assets/logo-github.svg" alt="Logo de Leesli para GitHub" width="320"></p>
 
-Aplicación web estática para leer libros y escucharlos. Esta versión se conserva en `index.html` y está preparada para publicarse como sitio estático en **Cloudflare Pages**, conectado a un repositorio de GitHub.
+Aplicación web estática para leer libros y escucharlos. La app conserva el HTML original y está publicada en GitHub Pages.
+
+## Acceso
+
+[**Abrir Leesli**](https://federicopantalone.github.io/Leesli/)
 
 ## Ejecutar localmente
 
 Abre `index.html` en un navegador moderno. Para una prueba más parecida al sitio publicado, sirve esta carpeta con cualquier servidor estático local.
 
-## Publicar en Cloudflare Pages desde GitHub
+## Alternativa: publicar en Cloudflare Pages desde GitHub
 
 1. Sube esta carpeta a un repositorio de GitHub. No hace falta compilar ni instalar dependencias.
 2. En Cloudflare, ve a **Workers & Pages → Create application → Pages → Connect to Git** y autoriza el repositorio.
