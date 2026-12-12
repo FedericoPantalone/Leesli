@@ -2,7 +2,7 @@
 
 <p align="center"><img src="assets/logo-github.svg" alt="Logo de Leesli" width="320"></p>
 
-💬<p align="center"><a href="https://federicopantalone.github.io/Leesli/"><strong>Leesli</strong></a></p>
+<p align="center"><a href="https://federicopantalone.github.io/Leesli/">💬<strong>Leesli</strong></a></p>
 
 Leesli convierte tus libros en una experiencia de lectura y audiolibro desde el navegador.
 
