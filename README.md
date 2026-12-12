@@ -1,6 +1,6 @@
 # Leesli — Audiolibros
 
-<p align="center"><img src="assets/leesli-mascota.svg" alt="Logo de Leesli para GitHub" width="120"></p>
+<p align="center"><img src="assets/logo-github.svg" alt="Logo de Leesli para GitHub" width="320"></p>
 
 Aplicación web estática para leer libros y escucharlos. Esta versión se conserva en `index.html` y está preparada para publicarse como sitio estático en **Cloudflare Pages**, conectado a un repositorio de GitHub.
 
@@ -31,5 +31,5 @@ No se necesita Worker, API, `wrangler.toml`, `package.json` ni variables de ento
 ## Estructura
 
 - `index.html` — aplicación y lógica actual.
-- `assets/leesli-mascota.svg` — imagen de presentación del repositorio en GitHub; no cambia el diseño de la aplicación.
+- `assets/logo-github.svg` — SVG contenedor con el PNG original incrustado sin modificar (conserva exactamente sus píxeles y textura); se usa solo en GitHub, no en la aplicación.
 - `_headers` — cabeceras HTTP básicas para Cloudflare Pages.
