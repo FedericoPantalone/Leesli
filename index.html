@@ -65,9 +65,10 @@ h2{font:600 1.25rem var(--serif);margin:34px 0 14px}
 #reader{max-width:680px;margin:0 auto;padding:22px 22px 290px}
 #sect{font:600 .95rem var(--serif);font-style:italic;color:var(--ac);margin-bottom:8px}
 #chBar{display:none}
-body.rd #chBar{display:flex;order:99;flex:1 1 100%;align-items:center;justify-content:center;gap:4px;min-height:34px}
-#hSect{font:600 .92rem var(--serif);font-style:italic;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#chBar .ic{width:34px;height:34px;flex:none;color:var(--ac)}
+body.rd #chBar{display:flex;align-items:center;gap:2px;flex:none;margin-right:auto}
+body.rd #ttl{flex:0 1 auto;min-width:0}
+#hSect{font:600 .92rem var(--serif);font-style:italic;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:min(280px,42vw)}
+#chBar .ic{width:32px;height:32px;flex:none;color:var(--ac)}
 #chBar .ic svg{width:20px;height:20px}
 #chBar .ic:disabled{color:#79837e;opacity:.75;cursor:default}
 #chBar .ic:disabled:hover{background:transparent}
@@ -746,7 +747,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
 <audio id="aud" playsinline></audio>
 <script>
 /* ═══════════════ MÓDULO core · avisos, utilidades y carga de librerías bajo demanda ═══════════════ */
-const APP_V='63';
+const APP_V='64';
 let _wT=0,_tT=0;
 function toast(m,ms=4500){const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.hidden=false;clearTimeout(_tT);_tT=setTimeout(()=>{e.hidden=true},ms)}
 /* Todo fallo se registra en consola; los graves (show) o por falta de espacio, además se avisan al usuario */
