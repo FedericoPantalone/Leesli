@@ -64,6 +64,14 @@ h2{font:600 1.25rem var(--serif);margin:34px 0 14px}
 /* lector */
 #reader{max-width:680px;margin:0 auto;padding:22px 22px 290px}
 #sect{font:600 .95rem var(--serif);font-style:italic;color:var(--ac);margin-bottom:8px}
+#chBar{display:none}
+body.rd #chBar{display:flex;order:99;flex:1 1 100%;align-items:center;justify-content:center;gap:4px;min-height:34px}
+#hSect{font:600 .92rem var(--serif);font-style:italic;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#chBar .ic{width:34px;height:34px;flex:none;color:var(--ac)}
+#chBar .ic svg{width:20px;height:20px}
+#chBar .ic:disabled{color:#79837e;opacity:.75;cursor:default}
+#chBar .ic:disabled:hover{background:transparent}
+#chBar .ic:disabled:active{transform:none}
 #sectw{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
 #sectw #sect{flex:0 1 auto;min-width:0;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sectw .ic{width:38px;height:38px;flex:none;color:var(--ac)}
@@ -480,6 +488,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
   <div class="cv mini" id="tcv" hidden aria-hidden="true"></div>
   <div id="mmas" hidden></div>
   <div id="ttl">Leesli - Audiolibros</div>
+  <div id="chBar"><button class="ic" id="hSecPrev" data-i="prev" aria-label="Capítulo anterior" title="Capítulo anterior"></button><span id="hSect"></span><button class="ic" id="hSecNext" data-i="next" aria-label="Capítulo siguiente" title="Capítulo siguiente"></button></div>
   <button class="ic" id="bCh" data-i="list" aria-label="Capítulos" hidden></button>
   <button class="ic" id="bBm" data-i="mark" aria-label="Señaladores y página" hidden></button>
   <button class="ic" id="bFind" data-i="search" aria-label="Buscar en el libro" hidden></button>
@@ -737,7 +746,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
 <audio id="aud" playsinline></audio>
 <script>
 /* ═══════════════ MÓDULO core · avisos, utilidades y carga de librerías bajo demanda ═══════════════ */
-const APP_V='62';
+const APP_V='63';
 let _wT=0,_tT=0;
 function toast(m,ms=4500){const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.hidden=false;clearTimeout(_tT);_tT=setTimeout(()=>{e.hidden=true},ms)}
 /* Todo fallo se registra en consola; los graves (show) o por falta de espacio, además se avisan al usuario */
@@ -2299,6 +2308,8 @@ let posChars=0,totChars=1,uspans=[];
 function render(){
   const s=sections[si];$('sect').textContent=s.title+' · '+(si+1)+' de '+sections.length;
   $('secPrev').disabled=si<=0;$('secNext').disabled=si>=sections.length-1;
+  $('hSect').textContent=s.title+' · '+(si+1)+' de '+sections.length;
+  $('hSecPrev').disabled=si<=0;$('hSecNext').disabled=si>=sections.length-1;
   const c=$('txt');c.innerHTML='';uspans=[];
   s.units.forEach((t,i)=>{const sp=document.createElement('span');sp.textContent=t.replace(/¶\s*/g,'\n\n').trimEnd()+' ';uspans.push(sp);sp.onclick=()=>{ii=i;if(pbShown())syncPB();if(playing&&pbShown())speak();else{mark();save()}};c.appendChild(sp)});
   if(listFor!==sections){listFor=sections;buildList()}else{[...$('list').children].forEach((c,k)=>c.classList.toggle('cur',k===si))}
@@ -2929,6 +2940,7 @@ if(WQ.addEventListener)WQ.addEventListener('change',dockLayout);else WQ.addListe
 dockLayout();
 $('bU+').onclick=uN;$('bU-').onclick=uP;$('bSec+').onclick=sN;$('bSec-').onclick=sP;
 $('secPrev').onclick=sP;$('secNext').onclick=sN;
+$('hSecPrev').onclick=sP;$('hSecNext').onclick=sN;
 let testTok=0;
 async function testVoice(){
   const T='Hola. Esta es la voz con la que voy a leerte tus libros: con calma, con pausas naturales y con la entonación que pide cada frase.',b=$('vtest'),m=$('vtmsg'),my=++testTok;
