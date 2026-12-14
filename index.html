@@ -729,7 +729,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
 <audio id="aud" playsinline></audio>
 <script>
 /* ═══════════════ MÓDULO core · avisos, utilidades y carga de librerías bajo demanda ═══════════════ */
-const APP_V='59';
+const APP_V='60';
 let _wT=0,_tT=0;
 function toast(m,ms=4500){const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.hidden=false;clearTimeout(_tT);_tT=setTimeout(()=>{e.hidden=true},ms)}
 /* Todo fallo se registra en consola; los graves (show) o por falta de espacio, además se avisan al usuario */
@@ -740,7 +740,8 @@ function warn(e,ctx,show){
 }
 addEventListener('unhandledrejection',ev=>warn(ev.reason,'Promesa sin capturar'));
 addEventListener('error',ev=>console.warn('[Leesli] error',ev.message,ev.filename,ev.lineno));
-const fold=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const LIG={'\uFB00':'ff','\uFB01':'fi','\uFB02':'fl','\uFB03':'ffi','\uFB04':'ffl','\uFB05':'st','\uFB06':'st'};
+const fold=t=>String(t).replace(/[\uFB00-\uFB06]/g,m=>LIG[m]).replace(/[\u200B\u2060\uFEFF\u00AD]/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function fillOpts(sel,items){sel.textContent='';items.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)})}
 /* librerías externas: se cargan solo cuando hacen falta (no bloquean el arranque) */
 const LIBS={
@@ -1167,6 +1168,7 @@ const UNI={'km/h':['kilómetro por hora','kilómetros por hora'],km:['kilómetro
 const REG=/\b(Juan|Pablo|Carlos|Felipe|Luis|Alfonso|Fernando|Enrique|Pío|Benedicto|Francisco|Isabel|Napoleón|Federico|Guillermo|Jorge|Eduardo|Ricardo|Pedro|Alejandro|Clemente|León|Gregorio|Inocencio|Urbano|Víctor|Miguel|Nicolás|Ramsés|Jaime|Leopoldo|Sixto)\s([IVX]{1,5})\b(?!\.?\w)/g;
 const hw=h=>h===1?'una':n2w(h);
 function prep(t){
+  t=t.replace(/[\uFB00-\uFB06]/g,m=>LIG[m]).replace(/[\u200B\u2060\uFEFF\u00AD]/g,'');   /* ligaduras tipográficas (ﬂ ﬁ ﬀ…) e invisibles (U+200B/U+2060/U+FEFF/U+00AD): eSpeak las deletrea; solo en la copia hablada, nunca en el texto visible */
   const o=t;
   t=t.replace(/\bcap\.\s*/gi,'capítulo ').replace(/\bvol\.\s*/gi,'volumen ').replace(/\bfig\.\s*/gi,'figura ').replace(/\bSta\.\s/g,'santa ').replace(/\bSto\.\s/g,'santo ').replace(/\bGral\.\s/g,'general ').replace(/\bAv\.\s/g,'avenida ').replace(/\bProf\.\s/g,'profesor ').replace(/\bIng\.\s/g,'ingeniero ').replace(/\bLic\.\s/g,'licenciado ')
    .replace(/\b(cap[ií]tulo|parte|libro|tomo|acto|canto|siglo|volumen)\s+([IVXLCDM]{1,8})\b/gi,(m,w,r)=>r===r.toUpperCase()?w+' '+n2w(rom(r)):m)
