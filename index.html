@@ -64,6 +64,13 @@ h2{font:600 1.25rem var(--serif);margin:34px 0 14px}
 /* lector */
 #reader{max-width:680px;margin:0 auto;padding:22px 22px 290px}
 #sect{font:600 .95rem var(--serif);font-style:italic;color:var(--ac);margin-bottom:8px}
+#sectw{display:flex;align-items:center;gap:2px;margin-bottom:8px}
+#sectw #sect{flex:1;min-width:0;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sectw .ic{width:30px;height:30px;flex:none}
+#sectw .ic svg{width:18px;height:18px}
+#sectw .ic:disabled{color:#79837e;opacity:.75;cursor:default}
+#sectw .ic:disabled:hover{background:transparent}
+#sectw .ic:disabled:active{transform:none}
 .rp{height:3px;background:var(--bd);border-radius:2px;overflow:hidden}.rp i{display:block;height:100%;width:0;background:var(--ac);border-radius:2px;transition:width .4s}
 #rpt{font-size:.74rem;color:var(--mut);margin:7px 0 0}
 #txt{white-space:pre-line;font-family:var(--serif);line-height:1.95;font-size:19px;hyphens:auto;-webkit-hyphens:auto}
@@ -505,7 +512,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
     <div class="sinfo">
       <div id="rbt"></div>
       <div id="bk" role="progressbar" aria-label="Avance del libro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bkt"><i id="bki"></i></div><span id="bkp">0%</span></div>
-      <div id="sect"></div><div id="rpt"></div>
+      <div id="sectw"><button class="ic" id="secPrev" data-i="prev" aria-label="Capítulo anterior" title="Capítulo anterior"></button><div id="sect"></div><button class="ic" id="secNext" data-i="next" aria-label="Capítulo siguiente" title="Capítulo siguiente"></button></div><div id="rpt"></div>
     </div>
     <div id="mstage"></div>
   </div>
@@ -729,7 +736,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
 <audio id="aud" playsinline></audio>
 <script>
 /* ═══════════════ MÓDULO core · avisos, utilidades y carga de librerías bajo demanda ═══════════════ */
-const APP_V='60';
+const APP_V='61';
 let _wT=0,_tT=0;
 function toast(m,ms=4500){const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.hidden=false;clearTimeout(_tT);_tT=setTimeout(()=>{e.hidden=true},ms)}
 /* Todo fallo se registra en consola; los graves (show) o por falta de espacio, además se avisan al usuario */
@@ -2290,6 +2297,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>sheet(null));
 let posChars=0,totChars=1,uspans=[];
 function render(){
   const s=sections[si];$('sect').textContent=s.title+' · '+(si+1)+' de '+sections.length;
+  $('secPrev').disabled=si<=0;$('secNext').disabled=si>=sections.length-1;
   const c=$('txt');c.innerHTML='';uspans=[];
   s.units.forEach((t,i)=>{const sp=document.createElement('span');sp.textContent=t.replace(/¶\s*/g,'\n\n').trimEnd()+' ';uspans.push(sp);sp.onclick=()=>{ii=i;if(pbShown())syncPB();if(playing&&pbShown())speak();else{mark();save()}};c.appendChild(sp)});
   if(listFor!==sections){listFor=sections;buildList()}else{[...$('list').children].forEach((c,k)=>c.classList.toggle('cur',k===si))}
@@ -2919,6 +2927,7 @@ function dockLayout(){const b=$('bPlay');
 if(WQ.addEventListener)WQ.addEventListener('change',dockLayout);else WQ.addListener(dockLayout);
 dockLayout();
 $('bU+').onclick=uN;$('bU-').onclick=uP;$('bSec+').onclick=sN;$('bSec-').onclick=sP;
+$('secPrev').onclick=sP;$('secNext').onclick=sN;
 let testTok=0;
 async function testVoice(){
   const T='Hola. Esta es la voz con la que voy a leerte tus libros: con calma, con pausas naturales y con la entonación que pide cada frase.',b=$('vtest'),m=$('vtmsg'),my=++testTok;
