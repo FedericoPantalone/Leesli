@@ -64,10 +64,11 @@ h2{font:600 1.25rem var(--serif);margin:34px 0 14px}
 /* lector */
 #reader{max-width:680px;margin:0 auto;padding:22px 22px 290px}
 #sect{font:600 .95rem var(--serif);font-style:italic;color:var(--ac);margin-bottom:8px}
-#sectw{display:flex;align-items:center;gap:2px;margin-bottom:8px}
-#sectw #sect{flex:1;min-width:0;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sectw .ic{width:30px;height:30px;flex:none}
-#sectw .ic svg{width:18px;height:18px}
+#sectw{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+#sectw #sect{flex:0 1 auto;min-width:0;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sectw .ic{width:38px;height:38px;flex:none;color:var(--ac)}
+#sectw .ic svg{width:24px;height:24px}
+body.rd.min #sectw{justify-content:flex-start}
 #sectw .ic:disabled{color:#79837e;opacity:.75;cursor:default}
 #sectw .ic:disabled:hover{background:transparent}
 #sectw .ic:disabled:active{transform:none}
@@ -736,7 +737,7 @@ body.rd.min #bDict{width:38px;height:38px;position:static;background:transparent
 <audio id="aud" playsinline></audio>
 <script>
 /* ═══════════════ MÓDULO core · avisos, utilidades y carga de librerías bajo demanda ═══════════════ */
-const APP_V='61';
+const APP_V='62';
 let _wT=0,_tT=0;
 function toast(m,ms=4500){const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.hidden=false;clearTimeout(_tT);_tT=setTimeout(()=>{e.hidden=true},ms)}
 /* Todo fallo se registra en consola; los graves (show) o por falta de espacio, además se avisan al usuario */
